@@ -1,0 +1,20 @@
+[Unit]
+Description=IDDY TRADER Bot
+After=network.target
+
+[Service]
+Type=simple
+User=iddybot
+Group=iddybot
+WorkingDirectory=/home/iddybot/iddytrader-bot
+# Load environment variables from the .env file in the project directory.
+# The file must contain simple KEY=VALUE lines (no quotes recommended).
+EnvironmentFile=/home/iddybot/iddytrader-bot/.env
+ExecStart=/usr/bin/node src/index.js
+Restart=on-failure
+RestartSec=5
+# Increase file descriptor limit in case of many sockets/logs
+LimitNOFILE=4096
+
+[Install]
+WantedBy=multi-user.target
