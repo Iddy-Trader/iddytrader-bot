@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>IDDY TRADER — Digit Analysis Bot</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <h1>IDDY TRADER — Digit Analysis</h1>
+      <div class="controls">
+        <label>
+          Symbol
+          <input id="symbolInput" type="text" value="R_100" aria-label="symbol">
+        </label>
+        <button id="connectBtn">Connect</button>
+        <div id="status" class="status offline">Offline</div>
+      </div>
+    </header>
+
+    <main class="dashboard">
+      <section class="panel large">
+        <div class="last-digit-card">
+          <div class="label">Last Digit</div>
+          <div id="lastDigit" class="last-digit">—</div>
+          <div id="quoteInfo" class="quote-info">—</div>
+        </div>
+
+        <div class="history-card">
+          <div class="label">Latest 20 Digits</div>
+          <div id="digitHistory" class="digit-history" aria-live="polite"></div>
+        </div>
+      </section>
+
+      <section class="panel stats">
+        <div class="freq-card">
+          <div class="label">Digit Frequency (0–9)</div>
+          <div id="frequencyBars" class="frequency-bars"></div>
+        </div>
+
+        <div class="analysis-card">
+          <div class="label">Hot & Cold Digits</div>
+          <div class="hotcold">
+            <div>
+              <div class="sub">Hot</div>
+              <div id="hotDigits" class="values">—</div>
+            </div>
+            <div>
+              <div class="sub">Cold</div>
+              <div id="coldDigits" class="values">—</div>
+            </div>
+          </div>
+
+          <div class="label">Over / Under</div>
+          <div class="overunder">
+            <div>Over (5–9): <span id="overCount">0</span> (<span id="overPct">0%</span>)</div>
+            <div>Under (0–4): <span id="underCount">0</span> (<span id="underPct">0%</span>)</div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <small>Built for Android-friendly responsiveness • Live data from Deriv WebSocket API</small>
+    </footer>
+  </div>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
